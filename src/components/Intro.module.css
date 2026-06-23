@@ -1,0 +1,142 @@
+.intro {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px;
+  pointer-events: none;
+}
+
+.scanline {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(255, 60, 60, 0.015) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.content {
+  text-align: center;
+  z-index: 1;
+  padding: 40px 24px;
+  max-width: 520px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.eye {
+  font-size: 72px;
+  color: var(--red);
+  display: block;
+  margin-bottom: 20px;
+  animation: pulse 4s ease-in-out infinite;
+  text-shadow: 0 0 40px rgba(255, 60, 60, 0.4);
+}
+
+.title {
+  font-size: clamp(56px, 12vw, 88px);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 14px;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.titleUnderline {
+  width: 60px;
+  height: 2px;
+  background: var(--red);
+  margin: 12px auto 32px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 36px;
+}
+
+.quote {
+  color: var(--dim);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.8;
+  margin: 0 auto 52px;
+  border-left: 2px solid #2a2a2a;
+  padding: 12px 20px;
+  text-align: left;
+  max-width: 340px;
+}
+
+.quote cite {
+  display: block;
+  font-size: 12px;
+  margin-top: 8px;
+  color: #3a3a3a;
+  font-style: normal;
+  letter-spacing: 1px;
+}
+
+.startBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  padding: 18px 48px;
+  font-size: 17px;
+  cursor: pointer;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.1s;
+  position: relative;
+  overflow: hidden;
+}
+
+.startBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.1);
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+}
+
+.startBtn:hover::before {
+  transform: translateX(0);
+}
+
+.startBtn:hover {
+  background: #e02020;
+}
+
+.startBtn:active {
+  transform: scale(0.98);
+}
+
+.arrow {
+  animation: blink 2s ease-in-out infinite;
+}
+
+.disclaimer {
+  color: #333;
+  font-size: 12px;
+  margin-top: 28px;
+  letter-spacing: 1px;
+}
